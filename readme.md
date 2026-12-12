@@ -50,6 +50,6 @@ no build step needed.
 
 ---
 
-built by aayush sharma and deepseek. 
+built by me [aayush] and [deepseek]. 
 
 [remotikal, inc.](https://www.remotikal.com/)
