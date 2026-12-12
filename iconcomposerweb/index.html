@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Icon Composer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   ROOT / THEME TOKENS
+===================================================== */
+:root {
+    --page-top: #1c1b20;
+    --page-bottom: #0c0b0f;
+
+    --icon-1: #8174ff;
+    --icon-2: #6859ed;
+    --icon-3: #4b3cbe;
+
+    --rim: 0.9;
+    --glow-top: 0.5;
+    --glow-bottom: 0.16;
+    --glow-bottom-2: 0.10;
+
+    --shadow-a: 0.5;
+    --shadow-b: 0.32;
+
+    --glass-bg: rgba(255,255,255,.05);
+    --glass-border: rgba(255,255,255,.10);
+    --glass-shadow: rgba(0,0,0,.35);
+    --ui-text: rgba(255,255,255,.68);
+    --ui-text-active: #ffffff;
+    --ui-pill: rgba(255,255,255,.10);
+    --ui-pill-active: rgba(255,255,255,.20);
+    --ui-hover: rgba(255,255,255,.10);
+}
+
+body.light {
+    --page-top: #f2f2f5;
+    --page-bottom: #d9d9df;
+
+    --rim: 0.72;
+    --glow-top: 0.4;
+    --glow-bottom: 0.10;
+    --glow-bottom-2: 0.06;
+
+    --shadow-a: 0.22;
+    --shadow-b: 0.14;
+
+    --glass-bg: rgba(255,255,255,.55);
+    --glass-border: rgba(255,255,255,.7);
+    --glass-shadow: rgba(0,0,0,.08);
+    --ui-text: rgba(20,20,25,.6);
+    --ui-text-active: #0a0a0f;
+    --ui-pill: rgba(0,0,0,.05);
+    --ui-pill-active: rgba(0,0,0,.10);
+    --ui-hover: rgba(0,0,0,.05);
+}
+
+
+/* =====================================================
+   BASE
+===================================================== */
+* { box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+    padding: 40px 24px 80px;
+
+    color: var(--ui-text-active);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-feature-settings: "cv02","cv03","cv04","cv11";
+
+    background:
+        radial-gradient(900px 650px at 50% 40%,
+            var(--page-top), var(--page-bottom));
+
+    transition: background .5s ease, color .5s ease;
+}
+
+
+/* =====================================================
+   TITLE
+===================================================== */
+.title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ui-text-active);
+    margin: 0 0 28px;
+    text-align: center;
+    opacity: .95;
+}
+
+.title span {
+    font-weight: 400;
+    opacity: .5;
+    font-size: 14px;
+    display: block;
+    margin-top: 4px;
+    letter-spacing: 0;
+}
+
+
+/* =====================================================
+   THEME TOGGLE
+===================================================== */
+.theme-switch {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px;
+
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.08),
+        0 8px 25px var(--glass-shadow);
+
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+    z-index: 20;
+}
+
+.theme-switch button {
+    border: 0;
+    outline: 0;
+
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    background: transparent;
+    color: var(--ui-text);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+}
+
+.theme-switch button:hover { color: var(--ui-text-active); }
+
+.theme-switch button.active {
+    color: var(--ui-text-active);
+    background: var(--ui-pill-active);
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.16),
+        0 2px 8px rgba(0,0,0,.12);
+}
+
+
+/* =====================================================
+   STAGE
+===================================================== */
+.stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+
+/* =====================================================
+   ICON
+===================================================== */
+.icon {
+    --size: 190px;
+
+    width: var(--size);
+    height: var(--size);
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    border-radius: 28%;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--icon-1) 0%,
+            var(--icon-2) 52%,
+            var(--icon-3) 100%
+        );
+
+    box-shadow:
+        0 32px 60px rgba(0,0,0,var(--shadow-a)),
+        0 8px 18px rgba(0,0,0,var(--shadow-b));
+
+    transform: translateY(0) scale(1);
+    transition:
+        transform .45s cubic-bezier(.2,.8,.2,1),
+        background .3s ease;
+
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+            mask-image: radial-gradient(white, black);
+
+    /* cursor shown only when there's an image */
+    cursor: default;
+    touch-action: none;
+}
+
+.icon.has-image { cursor: grab; }
+.icon.has-image.dragging { cursor: grabbing; }
+
+.icon:hover {
+    transform: translateY(-5px) scale(1.012);
+}
+
+
+/* =====================================================
+   IMAGE (draggable)
+===================================================== */
+.icon .icon-img-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none; /* parent handles drag */
+}
+
+.icon img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    filter: var(--icon-filter, none);
+    transform-origin: center center;
+    will-change: transform;
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+}
+
+
+/* =====================================================
+   EDGE SHADE
+===================================================== */
+.icon .edge-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    border-radius: inherit;
+    pointer-events: none;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.35),
+        inset 0 -3px 6px rgba(0,0,0,.35),
+        inset 4px 0 8px rgba(0,0,0,.22),
+        inset -4px 0 8px rgba(0,0,0,.22),
+        inset 0 4px 10px rgba(0,0,0,.10);
+}
+
+
+/* =====================================================
+   TOP LIGHT
+===================================================== */
+.icon .top-light {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: inherit;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,var(--glow-top)) 0%,
+            rgba(255,255,255,.27) 5%,
+            rgba(255,255,255,.115) 13%,
+            rgba(255,255,255,.045) 24%,
+            rgba(255,255,255,.014) 37%,
+            rgba(255,255,255,0) 56%
+        );
+
+    mix-blend-mode: screen;
+}
+
+
+/* =====================================================
+   BOTTOM GLOW
+===================================================== */
+.icon .bottom-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: inherit;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            60% 38% at 50% 100%,
+            rgba(255,255,255,var(--glow-bottom)) 0%,
+            rgba(255,255,255,.055) 28%,
+            rgba(255,255,255,.015) 52%,
+            transparent 72%
+        ),
+        radial-gradient(
+            90% 26% at 50% 98%,
+            rgba(255,255,255,var(--glow-bottom-2)) 0%,
+            transparent 70%
+        );
+
+    mix-blend-mode: screen;
+}
+
+
+/* =====================================================
+   TOP RIM
+===================================================== */
+.icon .top-rim {
+    position: absolute;
+    z-index: 8;
+    top: 1px;
+    left: 9%;
+    right: 9%;
+    height: 1px;
+    border-radius: 999px;
+
+    background: rgba(255,255,255,var(--rim));
+    box-shadow:
+        0 0 3px rgba(255,255,255,.75),
+        0 0 8px rgba(255,255,255,.42),
+        0 2px 15px rgba(255,255,255,.18);
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   INNER BORDER
+===================================================== */
+.icon .inner-border {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    border-radius: inherit;
+    pointer-events: none;
+
+    padding: 1px;
+    background:
+        linear-gradient(180deg,
+            rgba(255,255,255,.16) 0%,
+            rgba(255,255,255,.04) 30%,
+            rgba(255,255,255,.02) 70%,
+            rgba(255,255,255,.10) 100%);
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);
+}
+
+
+/* =====================================================
+   FROST GLASS PANEL
+===================================================== */
+.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 20px;
+    border-radius: 22px;
+
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+
+    box-shadow:
+        0 12px 40px var(--glass-shadow),
+        inset 0 1px rgba(255,255,255,.10);
+
+    max-width: 520px;
+}
+
+.panel-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.panel-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ui-text);
+    opacity: .55;
+    width: 100%;
+    text-align: center;
+    margin-top: 2px;
+}
+
+.panel-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--glass-border);
+    opacity: .6;
+    margin: 2px 0;
+}
+
+
+/* =====================================================
+   BUTTONS / UPLOAD
+===================================================== */
+.btn, .upload {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 16px;
+    border-radius: 11px;
+
+    background: var(--ui-pill);
+    border: 1px solid var(--glass-border);
+    color: var(--ui-text-active);
+
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: .1px;
+
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+}
+
+.btn:hover, .upload:hover { background: var(--ui-pill-active); }
+.btn:active, .upload:active { transform: scale(.97); }
+
+.btn.primary {
+    background: linear-gradient(180deg, #8174ff, #6859ed);
+    border-color: rgba(255,255,255,.18);
+    color: #fff;
+    box-shadow: inset 0 1px rgba(255,255,255,.22);
+}
+.btn.primary:hover {
+    background: linear-gradient(180deg, #8e83ff, #7263f0);
+    box-shadow: inset 0 1px rgba(255,255,255,.28);
+}
+
+.upload input { display: none; }
+
+
+/* =====================================================
+   SLIDERS (zoom / rotate)
+===================================================== */
+.slider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 12px;
+    border-radius: 11px;
+
+    background: var(--ui-pill);
+    border: 1px solid var(--glass-border);
+
+    font-size: 11.5px;
+    color: var(--ui-text);
+    font-weight: 500;
+}
+
+.slider span { min-width: 38px; }
+
+.slider input[type="range"] {
+    width: 90px;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--ui-pill-active);
+    border-radius: 999px;
+    outline: none;
+}
+
+.slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ui-text-active);
+    cursor: pointer;
+    border: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+
+.slider input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ui-text-active);
+    cursor: pointer;
+    border: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+
+
+/* =====================================================
+   COLOR SWATCHES
+===================================================== */
+.swatches {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border: 1.5px solid var(--glass-border);
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    transition: transform .15s ease, box-shadow .2s ease;
+    overflow: hidden;
+}
+
+.swatch:hover { transform: scale(1.1); }
+
+.swatch.active {
+    box-shadow:
+        0 0 0 2px var(--glass-bg),
+        0 0 0 3.5px var(--ui-text-active);
+    transform: scale(1.08);
+}
+
+.swatch-custom {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border: 1.5px dashed var(--glass-border);
+    cursor: pointer;
+    padding: 0;
+    background:
+        conic-gradient(
+            #ff5c7c, #ffb347, #ffe066,
+            #4ade80, #38bdf8, #8174ff, #ff5c7c
+        );
+    position: relative;
+    overflow: hidden;
+    transition: transform .15s ease;
+}
+.swatch-custom:hover { transform: scale(1.1); }
+.swatch-custom.active {
+    box-shadow:
+        0 0 0 2px var(--glass-bg),
+        0 0 0 3.5px var(--ui-text-active);
+}
+.swatch-custom input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+}
+
+
+/* =====================================================
+   FILTER PILLS
+===================================================== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.filters button {
+    border: 0;
+    outline: 0;
+
+    padding: 7px 13px;
+    border-radius: 999px;
+
+    background: var(--ui-pill);
+    color: var(--ui-text);
+
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.filters button:hover {
+    background: var(--ui-hover);
+    color: var(--ui-text-active);
+}
+
+.filters button.active {
+    background: var(--ui-pill-active);
+    color: var(--ui-text-active);
+    box-shadow: inset 0 1px rgba(255,255,255,.12);
+}
+
+
+/* =====================================================
+   FILTER UTILITIES
+===================================================== */
+.f-grayscale    { --icon-filter: grayscale(1); }
+.f-sepia        { --icon-filter: sepia(1); }
+.f-sat-0        { --icon-filter: saturate(0); }
+.f-sat-150      { --icon-filter: saturate(1.5); }
+.f-contrast-150 { --icon-filter: contrast(1.5); }
+.f-bright-150   { --icon-filter: brightness(1.5); }
+.f-hue-90       { --icon-filter: hue-rotate(90deg); }
+.f-hue-180      { --icon-filter: hue-rotate(180deg); }
+.f-blur-2       { --icon-filter: blur(2px); }
+.f-invert       { --icon-filter: invert(1); }
+
+.f-mono     { --icon-filter: grayscale(1) contrast(1.1); }
+.f-vintage  { --icon-filter: sepia(.6) contrast(1.05) saturate(.9); }
+.f-cool     { --icon-filter: hue-rotate(-15deg) saturate(1.2); }
+.f-warm     { --icon-filter: hue-rotate(15deg) saturate(1.15); }
+.f-dramatic { --icon-filter: contrast(1.35) saturate(1.2); }
+.f-faded    { --icon-filter: contrast(.85) brightness(1.08) saturate(.8); }
+.f-none     { --icon-filter: none; }
+
+
+/* =====================================================
+   HINT
+===================================================== */
+.hint {
+    font-size: 11px;
+    color: var(--ui-text);
+    opacity: .55;
+    text-align: center;
+    letter-spacing: .15px;
+    max-width: 380px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+.footer {
+    position: fixed;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .1px;
+
+    color: var(--ui-text);
+    pointer-events: none;
+}
+
+.footer a {
+    color: var(--ui-text-active);
+    text-decoration: none;
+    font-weight: 500;
+    pointer-events: auto;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease, opacity .2s ease;
+}
+
+.footer a:hover {
+    border-bottom-color: currentColor;
+    opacity: .85;
+}
+
+.footer .heart { color: #ff5c7c; font-size: 12px; }
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+.toast {
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+
+    padding: 10px 18px;
+    border-radius: 12px;
+
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--ui-text-active);
+
+    font-size: 12.5px;
+    font-weight: 500;
+
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+    box-shadow: 0 12px 40px var(--glass-shadow);
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ THEME TOGGLE ============ -->
+<div class="theme-switch">
+    <button id="dark" class="active">Dark</button>
+    <button id="light">Light</button>
+</div>
+
+
+<!-- ============ STAGE ============ -->
+<div class="stage">
+
+    <h1 class="title">
+        Icon Composer
+        <span>v3.2</span>
+    </h1>
+
+    <!-- ICON PREVIEW -->
+    <div class="icon f-none" id="iconEl">
+        <div class="icon-img-wrap">
+            <img id="iconImg" alt="">
+        </div>
+        <span class="edge-shade"></span>
+        <span class="top-light"></span>
+        <span class="bottom-glow"></span>
+        <span class="top-rim"></span>
+        <span class="inner-border"></span>
+    </div>
+
+    <!-- FROST GLASS PANEL -->
+    <div class="panel">
+
+        <div class="panel-row">
+            <label class="upload">
+                📁 Upload
+                <input type="file" id="fileInput" accept="image/*">
+            </label>
+            <button class="btn" id="resetBtn">↺ Reset</button>
+            <button class="btn primary" id="exportPng">⬇ PNG</button>
+            <button class="btn primary" id="exportIco">⬇ ICO</button>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-label">Position &amp; Scale</div>
+        <div class="panel-row">
+            <div class="slider">
+                <span>Zoom</span>
+                <input type="range" id="zoom" min="0.5" max="3" step="0.01" value="1">
+            </div>
+            <div class="slider">
+                <span>Rotate</span>
+                <input type="range" id="rotate" min="-180" max="180" step="1" value="0">
+            </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-label">Icon Color</div>
+        <div class="panel-row">
+            <div class="swatches" id="colorSwatches">
+                <button class="swatch active" data-c1="#8174ff" data-c2="#6859ed" data-c3="#4b3cbe" style="background:linear-gradient(180deg,#8174ff,#4b3cbe)"></button>
+                <button class="swatch" data-c1="#ff8c69" data-c2="#ff6b6b" data-c3="#c92a2a" style="background:linear-gradient(180deg,#ff8c69,#c92a2a)"></button>
+                <button class="swatch" data-c1="#4ade80" data-c2="#22c55e" data-c3="#15803d" style="background:linear-gradient(180deg,#4ade80,#15803d)"></button>
+                <button class="swatch" data-c1="#38bdf8" data-c2="#0ea5e9" data-c3="#0369a1" style="background:linear-gradient(180deg,#38bdf8,#0369a1)"></button>
+                <button class="swatch" data-c1="#fbbf24" data-c2="#f59e0b" data-c3="#b45309" style="background:linear-gradient(180deg,#fbbf24,#b45309)"></button>
+                <button class="swatch" data-c1="#f472b6" data-c2="#ec4899" data-c3="#9d174d" style="background:linear-gradient(180deg,#f472b6,#9d174d)"></button>
+                <button class="swatch" data-c1="#a1a1aa" data-c2="#71717a" data-c3="#3f3f46" style="background:linear-gradient(180deg,#a1a1aa,#3f3f46)"></button>
+                <button class="swatch" data-c1="#1f1f24" data-c2="#111114" data-c3="#000000" style="background:linear-gradient(180deg,#1f1f24,#000000)"></button>
+                <label class="swatch-custom" title="Custom gradient">
+                    <input type="color" id="customColor" value="#8174ff">
+                </label>
+            </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-label">Filter</div>
+        <div class="panel-row">
+            <div class="filters" id="filterBar">
+                <button data-f="f-none" class="active">None</button>
+                <button data-f="f-grayscale">B&amp;W</button>
+                <button data-f="f-sepia">Sepia</button>
+                <button data-f="f-vintage">Vintage</button>
+                <button data-f="f-mono">Mono</button>
+                <button data-f="f-dramatic">Dramatic</button>
+                <button data-f="f-faded">Faded</button>
+                <button data-f="f-cool">Cool</button>
+                <button data-f="f-warm">Warm</button>
+                <button data-f="f-invert">Invert</button>
+                <button data-f="f-blur-2">Blur</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hint">
+        Upload an image → drag inside the icon to reposition → zoom / rotate → export.
+    </div>
+</div>
+
+
+<!-- ============ FOOTER ============ -->
+<div class="footer">
+    made with <span class="heart">♥</span> and coffee by
+    <a href="https://aayush.remotikal.com" target="_blank" rel="noopener">Aayush</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.6.0/dist/index.js"></script>
+
+<script>
+/* =====================================================
+   THEME
+===================================================== */
+const darkBtn  = document.getElementById('dark');
+const lightBtn = document.getElementById('light');
+
+darkBtn.addEventListener('click', () => {
+    document.body.classList.remove('light');
+    darkBtn.classList.add('active');
+    lightBtn.classList.remove('active');
+});
+lightBtn.addEventListener('click', () => {
+    document.body.classList.add('light');
+    lightBtn.classList.add('active');
+    darkBtn.classList.remove('active');
+});
+
+
+/* =====================================================
+   STATE
+===================================================== */
+const state = {
+    hasImage: false,
+    zoom: 1,
+    rotate: 0,
+    offsetX: 0,   // in icon px
+    offsetY: 0,
+    dragging: false,
+    dragStartX: 0,
+    dragStartY: 0,
+    dragOriginX: 0,
+    dragOriginY: 0,
+};
+
+
+/* =====================================================
+   DOM
+===================================================== */
+const iconEl        = document.getElementById('iconEl');
+const iconImg       = document.getElementById('iconImg');
+const fileInput     = document.getElementById('fileInput');
+const filterBar     = document.getElementById('filterBar');
+const colorSwatches = document.getElementById('colorSwatches');
+const customColor   = document.getElementById('customColor');
+const zoomSlider    = document.getElementById('zoom');
+const rotateSlider  = document.getElementById('rotate');
+
+
+/* =====================================================
+   UPLOAD
+===================================================== */
+fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        iconImg.src = ev.target.result;
+        state.hasImage = true;
+        iconEl.classList.add('has-image');
+
+        // reset transforms
+        state.zoom = 1;
+        state.rotate = 0;
+        state.offsetX = 0;
+        state.offsetY = 0;
+        zoomSlider.value = 1;
+        rotateSlider.value = 0;
+        applyTransform();
+
+        toast('Image loaded ✓');
+    };
+    reader.readAsDataURL(file);
+});
+
+
+/* =====================================================
+   TRANSFORM APPLY
+===================================================== */
+function applyTransform() {
+    if (!state.hasImage) return;
+    const { zoom, rotate, offsetX, offsetY } = state;
+    iconImg.style.transform =
+        `translate(${offsetX}px, ${offsetY}px) scale(${zoom}) rotate(${rotate}deg)`;
+}
+
+zoomSlider.addEventListener('input', (e) => {
+    state.zoom = parseFloat(e.target.value);
+    applyTransform();
+});
+
+rotateSlider.addEventListener('input', (e) => {
+    state.rotate = parseFloat(e.target.value);
+    applyTransform();
+});
+
+
+/* =====================================================
+   DRAG TO REPOSITION (mouse + touch via pointer events)
+===================================================== */
+iconEl.addEventListener('pointerdown', (e) => {
+    if (!state.hasImage) return;
+    state.dragging = true;
+    state.dragStartX = e.clientX;
+    state.dragStartY = e.clientY;
+    state.dragOriginX = state.offsetX;
+    state.dragOriginY = state.offsetY;
+    iconEl.setPointerCapture(e.pointerId);
+    iconEl.classList.add('dragging');
+    iconEl.style.transition = 'none';
+});
+
+iconEl.addEventListener('pointermove', (e) => {
+    if (!state.dragging) return;
+    const dx = e.clientX - state.dragStartX;
+    const dy = e.clientY - state.dragStartY;
+    state.offsetX = state.dragOriginX + dx;
+    state.offsetY = state.dragOriginY + dy;
+    applyTransform();
+});
+
+function endDrag(e) {
+    if (!state.dragging) return;
+    state.dragging = false;
+    iconEl.classList.remove('dragging');
+    iconEl.style.transition = '';
+    try { iconEl.releasePointerCapture(e.pointerId); } catch(_) {}
+}
+
+iconEl.addEventListener('pointerup', endDrag);
+iconEl.addEventListener('pointercancel', endDrag);
+
+
+/* =====================================================
+   FILTERS
+===================================================== */
+filterBar.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+
+    filterBar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    [...iconEl.classList].forEach(c => {
+        if (c.startsWith('f-')) iconEl.classList.remove(c);
+    });
+    iconEl.classList.add(btn.dataset.f);
+});
+
+
+/* =====================================================
+   ICON COLOR SWATCHES
+===================================================== */
+function setIconGradient(c1, c2, c3) {
+    iconEl.style.setProperty('--icon-1', c1);
+    iconEl.style.setProperty('--icon-2', c2);
+    iconEl.style.setProperty('--icon-3', c3);
+    iconEl.style.background =
+        `linear-gradient(180deg, ${c1} 0%, ${c2} 52%, ${c3} 100%)`;
+}
+
+colorSwatches.addEventListener('click', (e) => {
+    const btn = e.target.closest('.swatch');
+    if (!btn) return;
+
+    colorSwatches.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+    colorSwatches.querySelectorAll('.swatch-custom').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    setIconGradient(btn.dataset.c1, btn.dataset.c2, btn.dataset.c3);
+});
+
+customColor.addEventListener('input', (e) => {
+    const base = e.target.value;
+    const c1 = lighten(base, 8);
+    const c2 = base;
+    const c3 = darken(base, 22);
+    colorSwatches.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+    colorSwatches.querySelectorAll('.swatch-custom').forEach(b => b.classList.remove('active'));
+    e.target.closest('.swatch-custom').classList.add('active');
+    setIconGradient(c1, c2, c3);
+});
+
+function lighten(hex, amt) { return shift(hex, amt); }
+function darken(hex, amt)  { return shift(hex, -amt); }
+function shift(hex, amt) {
+    let c = hex.replace('#', '');
+    if (c.length === 3) c = c.split('').map(x => x + x).join('');
+    let r = parseInt(c.substr(0,2), 16);
+    let g = parseInt(c.substr(2,2), 16);
+    let b = parseInt(c.substr(4,2), 16);
+    r = Math.max(0, Math.min(255, r + amt));
+    g = Math.max(0, Math.min(255, g + amt));
+    b = Math.max(0, Math.min(255, b + amt));
+    return '#' + [r,g,b].map(x => x.toString(16).padStart(2,'0')).join('');
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+document.getElementById('resetBtn').addEventListener('click', () => {
+    iconImg.src = '';
+    iconImg.style.transform = '';
+    state.hasImage = false;
+    state.zoom = 1;
+    state.rotate = 0;
+    state.offsetX = 0;
+    state.offsetY = 0;
+    iconEl.classList.remove('has-image');
+    fileInput.value = '';
+
+    zoomSlider.value = 1;
+    rotateSlider.value = 0;
+
+    filterBar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    filterBar.querySelector('[data-f="f-none"]').classList.add('active');
+    [...iconEl.classList].forEach(c => { if (c.startsWith('f-')) iconEl.classList.remove(c); });
+    iconEl.classList.add('f-none');
+
+    colorSwatches.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+    colorSwatches.querySelectorAll('.swatch-custom').forEach(b => b.classList.remove('active'));
+    colorSwatches.querySelector('.swatch').classList.add('active');
+    iconEl.style.background = '';
+    iconEl.style.removeProperty('--icon-1');
+    iconEl.style.removeProperty('--icon-2');
+    iconEl.style.removeProperty('--icon-3');
+
+    toast('Reset ✓');
+});
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+
+
+/* =====================================================
+   EXPORT PNG (transparent background)
+===================================================== */
+document.getElementById('exportPng').addEventListener('click', async () => {
+    if (typeof modernScreenshot === 'undefined') {
+        toast('Export library not loaded ✗');
+        return;
+    }
+
+    toast('Rendering PNG...');
+
+    const prevTransform  = iconEl.style.transform;
+    const prevTransition = iconEl.style.transition;
+    iconEl.style.transform = 'none';
+    iconEl.style.transition = 'none';
+
+    try {
+        const dataUrl = await modernScreenshot.domToPng(iconEl, {
+            scale: 4,
+            backgroundColor: null,
+            quality: 1,
+        });
+
+        iconEl.style.transform = prevTransform;
+        iconEl.style.transition = prevTransition;
+
+        downloadDataUrl(dataUrl, 'iconcomposer.png');
+        toast('PNG exported ✓');
+    } catch (err) {
+        console.error(err);
+        iconEl.style.transform = prevTransform;
+        iconEl.style.transition = prevTransition;
+        toast('PNG export failed ✗');
+    }
+});
+
+
+/* =====================================================
+   EXPORT ICO
+===================================================== */
+document.getElementById('exportIco').addEventListener('click', async () => {
+    if (typeof modernScreenshot === 'undefined') {
+        toast('Export library not loaded ✗');
+        return;
+    }
+
+    toast('Rendering ICO...');
+
+    const sizes = [16, 32, 48, 64, 128, 256];
+    const prevTransform  = iconEl.style.transform;
+    const prevTransition = iconEl.style.transition;
+    iconEl.style.transform = 'none';
+    iconEl.style.transition = 'none';
+
+    try {
+        const pngs = [];
+        for (const size of sizes) {
+            const dataUrl = await modernScreenshot.domToPng(iconEl, {
+                scale: size / 190,
+                backgroundColor: null,
+                quality: 1,
+            });
+            const blob = await (await fetch(dataUrl)).blob();
+            const buf = new Uint8Array(await blob.arrayBuffer());
+            pngs.push({ size, buf });
+        }
+
+        iconEl.style.transform = prevTransform;
+        iconEl.style.transition = prevTransition;
+
+        const ico = buildIco(pngs);
+        const blob = new Blob([ico], { type: 'image/x-icon' });
+        const url = URL.createObjectURL(blob);
+        downloadDataUrl(url, 'iconcomposer.ico');
+        URL.revokeObjectURL(url);
+
+        toast('ICO exported ✓');
+    } catch (err) {
+        console.error(err);
+        iconEl.style.transform = prevTransform;
+        iconEl.style.transition = prevTransition;
+        toast('ICO export failed ✗');
+    }
+});
+
+
+/* =====================================================
+   ICO BUILDER
+===================================================== */
+function buildIco(entries) {
+    const count = entries.length;
+    const headerSize = 6;
+    const dirSize = 16 * count;
+    let offset = headerSize + dirSize;
+
+    let total = offset;
+    for (const e of entries) total += e.buf.length;
+
+    const out = new Uint8Array(total);
+    const view = new DataView(out.buffer);
+
+    view.setUint16(0, 0, true);
+    view.setUint16(2, 1, true);
+    view.setUint16(4, count, true);
+
+    let dirOff = 6;
+    for (const e of entries) {
+        const s = e.size >= 256 ? 0 : e.size;
+        out[dirOff + 0] = s;
+        out[dirOff + 1] = s;
+        out[dirOff + 2] = 0;
+        out[dirOff + 3] = 0;
+        view.setUint16(dirOff + 4, 1, true);
+        view.setUint16(dirOff + 6, 32, true);
+        view.setUint32(dirOff + 8, e.buf.length, true);
+        view.setUint32(dirOff + 12, offset, true);
+        dirOff += 16;
+        offset += e.buf.length;
+    }
+
+    let dataOff = headerSize + dirSize;
+    for (const e of entries) {
+        out.set(e.buf, dataOff);
+        dataOff += e.buf.length;
+    }
+
+    return out;
+}
+
+
+/* =====================================================
+   DOWNLOAD HELPER
+===================================================== */
+function downloadDataUrl(url, filename) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+</script>
+
+</body>
+</html>
